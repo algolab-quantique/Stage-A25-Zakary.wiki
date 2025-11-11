@@ -45,7 +45,10 @@ And as for the code of the function:
 - `py::array result_arr = py::array(z2r.dtype(), buffer.shape)`: Creates a new NDArray with the same dtype and shape as the input.
 - `ptr_out_64[i] = ~ptr_64[i]` inverts the chunk of 64 bits and assigns the result to the result pointer 
 
-## Exposing Functions to Python (Bindings)
+
+
+
+## Exposing Functions (Bindings)
 Now that we have a new function, we need to expose it so that it can be called from inside Python.
 
 To do so, navigate to `_src/bindings/` and make a new C++ file (`{MODULE}_bindings.cpp`). Once done, add the following:
@@ -65,3 +68,22 @@ PYBIND11_MODULE(_{MODULE}, m) {
 }
 ```
 - sadsdsadsadsa
+
+
+
+## Compiling Modules 
+Each module must be compiled to a dynamic library by CMake. To do so, simply go to the `CMakeLists.txt` file and at the very last line, add: 
+``` cmake
+configure_pybind_module(_{MODULE} z2r_accel/_src/bindings/{MODULE}_bindings.cpp)
+``` 
+
+## Calling from Python
+The last step is to make a new Python file to define how functions are called. Move to the `z2r_accel` and create a Python file (`{MODULE}.py`). Inside it, add:
+```
+try:
+    from ._src.build import _{MODULE}
+    C_CCP = True
+except ImportError:
+    C_CCP = False
+```
+You can now can any functions declared in your binding file as any normal library (like `_my_module.bitwise_not()`) 
