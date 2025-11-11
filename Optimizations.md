@@ -1,8 +1,26 @@
+## Data structure
+Handling long lists of 1s and 0s is at the heart of this project, and needs to be done as efficiently as possible. The current way all data is managed is throught a packed representation of integers such that:
+
+`ex = 0b01100111` or `ex = 103`, 
+   - Drawback: for extreme cases where almost all entries are consecutively 1s or 0s, this method is slower and takes more memory space than a sparse implementation 
+   - Benefits:
+     - Enables native bitwise ops (AND/OR/XOR/NOT), popcount, shifts, etc.
+     - SIMD, simpler/faster multithreading on most operations 
+
+Alternatives were tried, but proved to be less efficient in either memory or speed:
+
+1. **Binary list**
+    <br>`ex = [0,1,1,0,0,1,1,1]`, a list of individual integers which are always either 1 or 0
+   - Drawback: each element takes up a whole byte while only one bit is needed. Poor memory density and difficult SIMD exploitation makes this approach slow in almost any scenario.
+
+2. **Sparse intervals**
+    <br>`ex = [(1,3),(5,8)]`, a list of pairs which denotes runs of consecutive 1s.  
+   - Drawback: good for very very sparse patterns but degrades rapidely to O(n). Enormous overhead for most cases.
+
+---
+
 ## General
-In most cases, we cast the data of a Voids array to `uint64_t` via `std::bit_cast<>`. This is done because in most modern computers, 64 bits is the largest natively supported integer size. Even when an array’s dimension is smaller than 64 bits, treating it as a sequence of raw 64-bit blocks enables highly optimized bitwise manipulation and reduces overhead.
-
-
-
+In most cases, we cast the data of a Z2R array to `uint64_t` via `std::bit_cast<>`. This is done because in most modern computers, 64 bits is the largest natively supported integer size. When an object's total size is less than 64 bits, casting is mostly on `uint8_t` and sometimes on `bitset<N>`
 
 
 ## Multi-threading
