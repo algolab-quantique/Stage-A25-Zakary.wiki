@@ -36,7 +36,6 @@ While convenient, namespace imports create ambiguity in low-level code. Both the
 ---
 
 ## Comments
-### Docstrings
 In Python files, use Docstrings:
 ``` python
 
