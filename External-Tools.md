@@ -11,6 +11,7 @@ All of the options are found inside of the `.clang-format` file. LLVM's format i
 - `IndentWidth: 4`: Use 4-space standard for indentation
 - `IndentPPDirectives: AfterHash`: Indent preprocessor directives after their '#'
 
+---
 
 ## Build Systems
 ### In Python
@@ -18,3 +19,21 @@ All of the options are found inside of the `.clang-format` file. LLVM's format i
 
 ### In C++
 [CMake](https://cmake.org/) is the tool that generates files for OS-specific compilation of source code. It has great compatibility with pybind11 and scikit-build-core.
+
+---
+
+## Why pybind11?
+Pybind11 was chosen for its minimal boilerplate, seamless NumPy integration, and modern C++ support. It allows us to expose C++ functions and classes to Python with very little overhead, making it easy to maintain and extend the codebase.
+
+Since pybind is chosen as the interface for this project, the stub generator is obviously pybind-stubgen. However, some problems have appeared with it, notably when trying to add external libraries. It may get replaced with mypy's stubgen in the future.
+
+Other alternatives were considered, but ultimetly rejected:
+
+1. **Numba**
+    - While Numba is excellent for accelerating generic Python code, our data structures are highly specialized and already optimized in C++. Numba would offer limited additional benefit and cannot easily accelerate C++ code.
+
+2. **Cython**
+   - Cython is powerful for optimizing Python code and interfacing with C, but it often requires rewriting parts (if not most) of functions to take full advantage of its features. At that point, we might as well rewrite everything in pure C/C++
+
+3. **Boost.Python**
+     - Boost.Python is feature-rich but introduces significant overhead and complexity. It requires more boilerplate code, demands loads more dependencies, and is generally slower compared to pybind11.
