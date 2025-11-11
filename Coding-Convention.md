@@ -34,3 +34,34 @@ While convenient, namespace imports create ambiguity in low-level code. Both the
 - Future maintainers understand the code's intent
 
 ---
+
+## Comments
+### Docstrings
+In Python files, use Docstrings:
+``` python
+
+def add_integers(a:int, b:int) -> int:
+	"""
+	Calculates the sum of two integers
+	Args:
+		a (int): The first operand
+		b (int): The second operand
+	Returns:
+		int: The sum of both inputs
+	"""
+	return a + b
+```
+
+In C++, use Doxygen comments:
+``` c++
+/**
+* @brief Calculates the sum of two integers
+*
+* @param a The first integer operand
+* @param b The second integer operand
+* @return int The sum of both inputs
+*/
+int add_integers(int a, int b) {
+	return a + b;
+}
+```
