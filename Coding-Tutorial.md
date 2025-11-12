@@ -9,7 +9,7 @@ Create a new C++ file in the `_src/` directory (`{MODULE}.hpp`) and add these li
 #include <pybind11/numpy.h>
 namespace py = pybind11;
 ```
-Note: Omit `<pybind11/numpy.h>` if you don't need to pass NumPy arrays.
+> Omit `<pybind11/numpy.h>` if you don't need to pass NumPy arrays.
 
 ## Writing Functions
 Lets write a function that takes an NDArray of packed bits, flips every bit in it to a new resulting array and finally returns that.
