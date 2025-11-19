@@ -32,3 +32,8 @@ To be determined.
 
 ## On Windows...?
 To be determined.
+
+## Unstable install
+```
+pip install -i https://test.pypi.org/simple/ z2r-accel
+```
