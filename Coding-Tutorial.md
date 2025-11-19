@@ -3,7 +3,7 @@ In this exemple, we'll create a new C++ module and integrate it to the existing 
 
 # Coding in C++
 Before anything, choose the name of your new module. This will be later refered to as: {MODULE}
-Create a new C++ file in the `_src/` directory (`{MODULE}.hpp`) and add these lines at the very top:
+Create a new header (.h) file in `_core/include/` and a source (.cpp) file  in `_core/src/` with the name of your module. In your new header file, add:
 ``` C++
 #include <pybind11/pybind11.h>
 #include <pybind11/numpy.h>
@@ -14,7 +14,7 @@ namespace py = pybind11;
 ## Writing Functions
 Lets write a function that takes an NDArray of packed bits, flips every bit in it to a new resulting array and finally returns that.
 
-
+Declare the function in the header file by adding `py::array bitwise_not(py::array z2r);`, then begin its implementation in the .cpp source:
 C++:
 ``` C++
 py::array bitwise_not(py::array z2r) {
@@ -74,14 +74,20 @@ PYBIND11_MODULE(_{MODULE}, m) {
 ## Compiling Modules 
 Each module must be compiled to a dynamic library by CMake. To do so, simply go to the `CMakeLists.txt` file and at the very last line, add: 
 ``` cmake
-configure_pybind_module(_{MODULE} z2r_accel/_src/bindings/{MODULE}_bindings.cpp)
+configure_pybind_module(
+    _{MODULE}
+    z2r_accel/_core/bindings/{MODULE}_bindings.cpp
+    z2r_accel/_core/src/{MODULE}.cpp
+    # Add any other dependencies here
+)
+    
 ``` 
 
 ## Calling from Python
 The last step is to make a new Python file to define how functions are called. Move to the `z2r_accel` and create a Python file (`{MODULE}.py`). Inside it, add:
 ```
 try:
-    from ._src.build import _{MODULE}
+    from ._core.build import _{MODULE}
     C_CCP = True
 except ImportError:
     C_CCP = False
