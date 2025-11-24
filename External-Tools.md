@@ -1,9 +1,15 @@
 ## Auto-formatters
-### In Python
+All formatters can be automatically called before each commit with the help of [pre-commit](https://pre-commit.com/)! To set it up, simply nagivate to the root of the project and call
+```
+pre-commmit install
+```
+That's it! 
+
+### For Python
 We use [Black](https://github.com/psf/black), with `--line-length 100`
 
 
-### In C++
+### For C++
 We use [clang-format](https://clang.llvm.org/docs/ClangFormat.html).
 
 All of the options are found inside of the `.clang-format` file. LLVM's format is the base, with some specific overridden options:
